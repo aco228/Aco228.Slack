@@ -28,6 +28,22 @@ public class PublishMessageResponse
         });
     }
 
+    /// <summary>Replies in this message's thread with standard Markdown (see <see cref="PublishMessageRequest.MarkdownText"/>).</summary>
+    public async Task<PublishMessageResponse?> PublishMarkdown(string markdown, bool forceSend = true)
+    {
+        var service = ServiceProviderHelper.GetService<ISlackMessagingClient>();
+        if (service == null || string.IsNullOrEmpty(ts))
+            return null;
+
+        return await service.PublishMessage(new()
+        {
+            ChannelId = channel,
+            Thread = ts,
+            MarkdownText = markdown,
+            ForceSend = forceSend,
+        });
+    }
+
     public static PublishMessageResponse GetEmpty(string channelId)
         => new PublishMessageResponse()
         {

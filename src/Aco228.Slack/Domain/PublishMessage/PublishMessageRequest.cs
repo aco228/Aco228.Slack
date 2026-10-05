@@ -13,6 +13,13 @@ public record PublishMessageRequest
     
     [JsonPropertyName("text")]
     public string Message { get; set; }
+
+    /// <summary>
+    /// Standard Markdown (headings, lists, tables, task lists, highlighted code), at most 12,000 characters.
+    /// Slack doesn't allow it together with <see cref="Message"/> or <see cref="Blocks"/>: set only one of them.
+    /// </summary>
+    [JsonPropertyName("markdown_text")]
+    public string? MarkdownText { get; set; }
     
     [JsonPropertyName("link_names")]
     public string IncludeMentions { get; set; } = "1";

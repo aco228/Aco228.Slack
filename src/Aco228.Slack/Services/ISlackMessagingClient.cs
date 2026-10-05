@@ -27,7 +27,7 @@ public class SlackMessagingClient : ISlackMessagingClient
     public Task<PublishMessageResponse> PublishMessage(PublishMessageRequest request)
     {
         RemoveOldHashes();
-        var hash = SlackMessageHash.Create(request.ChannelId, request.Message);
+        var hash = SlackMessageHash.Create(request.ChannelId, request.Message ?? request.MarkdownText ?? "");
         if (!request.ForceSend && MessageHashes.Any(x => x.Hash.Equals(hash.Hash)))
             return Task.FromResult(PublishMessageResponse.GetEmpty(request.ChannelId));
         
