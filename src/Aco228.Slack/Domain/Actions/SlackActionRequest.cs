@@ -43,6 +43,8 @@ public class EventDTO
     public List<BlockDTO> blocks { get; set; }
     public string channel { get; set; }
     public string event_ts { get; set; }
+    public string? bot_id { get; set; }
+    public string? subtype { get; set; }
 }
 
 public class AuthorizationDTO

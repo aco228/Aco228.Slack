@@ -20,6 +20,12 @@ public class SlackMessageResponse
     [JsonPropertyName("user")]
     public string User { get; set; }
 
+    [JsonPropertyName("thread_ts")]
+    public string? ThreadTs { get; set; }
+
+    [JsonPropertyName("subtype")]
+    public string? Subtype { get; set; }
+
     public DateTime? GetDate()
     {
         var split = MessageThread.Split(".");

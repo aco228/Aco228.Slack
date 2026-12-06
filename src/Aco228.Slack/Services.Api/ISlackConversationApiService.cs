@@ -15,4 +15,8 @@ public interface ISlackConversationApiService : ISlackApiService
 
     [ApiGet("conversations.history")]
     public Task<ConversationMessagesResponse> GetMessages(ConversationMessagesRequest request);
+
+    /// <summary>The parent message and its thread replies, oldest first (needs channels:history / groups:history).</summary>
+    [ApiGet("conversations.replies?channel={channel}&ts={threadTs}&limit=200")]
+    public Task<ConversationMessagesResponse> GetReplies(string channel, string threadTs);
 }
