@@ -5,6 +5,7 @@ namespace Aco228.Slack.Domain;
 public class SlackOkResponse
 {
     [JsonProperty("ok")]
+    [System.Text.Json.Serialization.JsonPropertyName("ok")]
     public bool Ok { get; set; }
 
     [JsonProperty("error")]
